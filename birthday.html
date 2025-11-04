@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gift for Pradeep 🎁</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      overflow: hidden;
+      transition: background 0.6s ease;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: #222;
+      margin-bottom: 20px;
+    }
+
+    button {
+      background-color: #ff4b5c;
+      color: white;
+      border: none;
+      padding: 15px 35px;
+      margin: 10px;
+      font-size: 1.1rem;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #ff6f91;
+      transform: scale(1.1);
+    }
+
+    .page {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #page1 { display: flex; }
+    #page2, #page3 { display: none; }
+
+    .gift-option {
+      background: white;
+      margin: 15px;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 260px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .gift-option:hover {
+      transform: scale(1.08);
+    }
+
+    .gift-option img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .gift-option h2 {
+      margin-top: 10px;
+    }
+
+    #message {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #fff;
+      padding: 40px 50px;
+      border-radius: 20px;
+      font-size: 1.3rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      animation: pop 0.6s ease;
+      text-align: center;
+      z-index: 10;
+    }
+
+    @keyframes pop {
+      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+
+    .cat-meme {
+      width: 200px;
+      margin-top: 15px;
+      border-radius: 10px;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <audio id="yaySound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7f10dbbe97.mp3?filename=success-fanfare-trumpets-6185.mp3" preload="auto"></audio>
+
+  <!-- Page 1 -->
+  <div class="page" id="page1">
+    <h1>🎂 Do you want to gift Pradeep?</h1>
+    <div>
+      <button onclick="goToPage(2)">Yes</button>
+      <button onclick="goToPage(2)">No</button>
+    </div>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="page" id="page2">
+    <h1>😺 You should gift him!</h1>
+    <button onclick="goToPage(3)">Yes 😸</button>
+  </div>
+
+  <!-- Page 3 -->
+  <div class="page" id="page3">
+    <h1>🎁 Choose the Best Gift for Pradeep 🎉</h1>
+
+    <div class="gift-option" onclick="chooseGift('PlayStation 5')">
+      <img src="data:image/jpeg;base64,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">
+      <h2>PlayStation 5</h2>
+    </div>
+
+    <div class="gift-option" onclick="chooseGift('Royal Enfield Continental GT 650')">
+      <img src="https://imgd.aeplcdn.com/1280x720/n/cw/ec/49656/continental-gt-right-side-view-12.png?isig=0">
+      <h2>Royal Enfield Continental GT 650</h2>
+    </div>
+
+    <div class="gift-option" onclick="chooseGift('Dream Car 🚗')">
+      <img src="https://cimg0.ibsrv.net/ibimg/hgm/1024x576-1/100/357/bmw_100357788.jpg">
+      <h2>Dream Car 🚗</h2>
+    </div>
+  </div>
+
+  <!-- Message Popup -->
+  <div id="message">
+    <p id="messageText"></p>
+    <img id="catMeme" class="cat-meme" src="https://i.pinimg.com/1200x/c7/88/13/c788138cf85c69a5bcb553ab63eccd4f.jpg" alt="Cat Meme">
+  </div>
+
+  <script>
+    const confettiCanvas = document.getElementById("confetti");
+    const ctx = confettiCanvas.getContext("2d");
+    let confettiPieces = [];
+
+    function resizeCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function random(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function createConfetti() {
+      const colors = ["#ff4b5c", "#ffcc00", "#00c2cb", "#ff6f91", "#845ec2"];
+      for (let i = 0; i < 150; i++) {
+        confettiPieces.push({
+          x: random(0, confettiCanvas.width),
+          y: random(-confettiCanvas.height, 0),
+          r: random(3, 6),
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speed: random(2, 5),
+        });
+      }
+    }
+
+    function drawConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces.forEach((p) => {
+        ctx.beginPath();
+        ctx.fillStyle = p.color;
+        ctx.ellipse(p.x, p.y, p.r, p.r / 2, 0, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function updateConfetti() {
+      confettiPieces.forEach((p) => {
+        p.y += p.speed;
+        if (p.y > confettiCanvas.height) p.y = -10;
+      });
+    }
+
+    function animateConfetti() {
+      drawConfetti();
+      updateConfetti();
+      requestAnimationFrame(animateConfetti);
+    }
+
+    function startConfetti() {
+      confettiPieces = [];
+      createConfetti();
+      animateConfetti();
+    }
+
+    function goToPage(pageNumber) {
+      document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+      document.getElementById(`page${pageNumber}`).style.display = 'flex';
+      if (pageNumber === 2)
+        document.body.style.background = "linear-gradient(135deg, #f6d365, #fda085)";
+      else if (pageNumber === 3)
+        document.body.style.background = "linear-gradient(135deg, #fbc2eb, #a6c1ee)";
+      else
+        document.body.style.background = "linear-gradient(135deg, #89f7fe, #66a6ff)";
+    }
+
+    function chooseGift(gift) {
+      const msg = document.getElementById("message");
+      const msgText = document.getElementById("messageText");
+      const sound = document.getElementById("yaySound");
+      msgText.innerHTML = `🎉 You chose to gift Pradeep <b>${gift}</b>! ❤️`;
+      msg.style.display = "block";
+      sound.play();
+      startConfetti();
+
+      setTimeout(() => {
+        msg.style.display = "none";
+      }, 6000);
+    }
+  </script>
+</body>
+</html>
